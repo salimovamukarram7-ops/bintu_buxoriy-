@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#687451">
+<title>bintu_buxoriy — Ilm Planner</title>
+<style>
+:root{--olive:#687451;--olive2:#87936d;--cream:#f5f0e4;--paper:#fffdf6;--ink:#34392d;--muted:#818574;--gold:#b69b60;--line:#e5dfcf;--soft:#e9eddf;--danger:#a35d50;--shadow:0 8px 26px #39432a12}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1400px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+aside{background:var(--olive);color:#fffdf4;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:8px 10px 25px;border-bottom:1px solid #ffffff35}.brand .moon{font-size:25px;color:#e7d8a8}.brand h1{font-family:Georgia,serif;font-size:24px;font-weight:500;margin:5px 0}.brand small{color:#e4e5d7;letter-spacing:2px;font-size:10px}
+nav{display:grid;gap:5px;margin-top:20px}nav button{border:0;background:transparent;color:#f7f5e9;text-align:left;padding:11px 12px;border-radius:12px;font-size:14px}nav button:hover,nav button.active{background:#ffffff22}nav button span{display:inline-block;width:26px}
+.side-note{font-size:12px;color:#e5e8d9;margin:28px 10px}
+main{padding:26px clamp(16px,3vw,42px) 55px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.eyebrow{color:var(--olive);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top h2{font:500 28px Georgia,serif;margin:3px 0}.date{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:11px}.btn.primary{background:var(--olive);border-color:var(--olive);color:white}.btn.gold{background:#eee5ce;border-color:#e5d8b8}.btn.danger{color:var(--danger)}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:15px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h3{font:500 19px Georgia,serif;margin:0 0 12px}.muted{color:var(--muted)}.big{font:500 30px Georgia,serif;color:var(--olive)}.stat-label{font-size:12px;color:var(--muted)}.progress{height:8px;background:#e9e6dc;border-radius:10px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--olive2);border-radius:10px;width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}.pill{font-size:11px;background:var(--soft);color:var(--olive);padding:4px 8px;border-radius:20px}.empty{color:var(--muted);font-size:13px;padding:12px 0}.item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{accent-color:var(--olive);margin-top:5px}.item-main{flex:1;min-width:0}.item-title{font-weight:600}.item small{display:block;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#fffefa;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink)}textarea{min-height:76px;resize:vertical}.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600;background:#f8f5eb}td input{min-width:100px}.dayline{display:grid;grid-template-columns:105px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.dayline time{font-size:12px;color:var(--olive);font-weight:650}.bar{height:150px;display:flex;align-items:end;gap:8px;padding-top:12px}.barcol{flex:1;display:grid;gap:5px;text-align:center;font-size:10px;color:var(--muted)}.barcol i{display:block;background:var(--olive2);border-radius:7px 7px 2px 2px;min-height:3px}.timer{text-align:center;padding:18px}.timer-num{font:500 clamp(48px,9vw,76px) Georgia,serif;color:var(--olive);letter-spacing:2px}.timer-mode{font-size:12px;letter-spacing:2px;color:var(--muted)}.timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#1f261bb0;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{background:var(--paper);border-radius:18px;padding:22px;width:min(540px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h3{font:500 22px Georgia;margin:0}.close{border:0;background:transparent;font-size:24px;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#30392a;color:white;padding:10px 16px;border-radius:30px;display:none;z-index:20;font-size:13px}
+@media(max-width:850px){.app{display:block}aside{height:auto;position:sticky;z-index:5;padding:10px 12px}.brand{display:flex;align-items:center;gap:10px;padding:3px 8px 8px;border:0}.brand h1{font-size:19px;margin:0}.brand small{display:none}.brand .moon{font-size:20px}nav{display:flex;overflow:auto;margin:4px 0 0;gap:4px}nav button{white-space:nowrap;padding:8px 10px;font-size:12px}nav button span{width:auto;margin-right:5px}.side-note{display:none}main{padding:18px 14px 40px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.g2,.g3{grid-template-columns:1fr}.top{align-items:flex-start}.top h2{font-size:24px}.formrow{grid-template-columns:1fr}.card{padding:15px}.dayline{grid-template-columns:85px 1fr}}
+
+/* Phone-first layout refinements */
+.mobile-nav{display:none}
+@media(max-width:700px){
+ body{font-size:14px}
+ .app{display:block;min-height:100vh}
+ aside{height:auto;position:relative;top:auto;padding:10px 13px 8px;z-index:4}
+ .brand{display:flex;align-items:center;gap:9px;padding:2px 5px 7px;border:0}
+ .brand .moon{font-size:21px}
+ .brand h1{font-size:19px;margin:0}
+ .brand small{display:block;font-size:8px;letter-spacing:1.5px}
+ aside nav{display:none}
+ .side-note{display:none}
+ main{padding:15px 12px 100px}
+ .top{align-items:center;margin-bottom:16px;gap:8px}
+ .top h2{font-size:23px;line-height:1.2}
+ .top .eyebrow{font-size:9px}
+ .top-actions{gap:5px}
+ .top-actions .btn{padding:8px 9px;font-size:12px}
+ .mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:fixed;z-index:8;left:0;right:0;bottom:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -5px 20px #30392a12}
+ .mobile-nav-btn{border:0;background:transparent;color:var(--muted);border-radius:10px;padding:5px 1px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0}
+ .mobile-nav-btn span{font-size:20px;line-height:1.2}
+ .mobile-nav-btn small{font-size:9px;white-space:nowrap}
+ .mobile-nav-btn.active{background:var(--soft);color:var(--olive);font-weight:700}
+ .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .grid.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .grid.g2{grid-template-columns:1fr;gap:10px}
+ .card{padding:13px;border-radius:15px}
+ .card h3{font-size:17px;margin-bottom:9px}
+ .big{font-size:25px}
+ .stat-label{font-size:11px}
+ .btn{font-size:12px;padding:8px 10px}
+ .item{gap:7px;flex-wrap:wrap}
+ .item-main{flex-basis:calc(100% - 35px)}
+ .item>.btn{padding:6px 8px}
+ .dayline{grid-template-columns:82px minmax(0,1fr);gap:7px}
+ .dayline .row{align-items:flex-start;flex-wrap:wrap}
+ .dayline .row>span{display:flex;gap:4px;flex-wrap:wrap}
+ .dayline .row .btn{padding:5px 7px}
+ .formrow{grid-template-columns:1fr}
+ .toolbar>*{flex:1;min-width:130px}
+ .tablewrap{max-width:100%}
+ .timer{padding:10px 3px}
+ .timer-num{font-size:56px}
+ .timer-actions .btn{min-width:90px}
+ .modal{padding:10px;align-items:flex-end}
+ .modalbox{border-radius:18px 18px 10px 10px;padding:17px;width:100%;max-height:85vh}
+ .mobile-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:15px}
+ .mobile-menu-grid button{padding:12px 9px;text-align:left;min-height:46px}
+}
+@media(max-width:380px){
+ main{padding-left:9px;padding-right:9px}
+ .grid.g3{grid-template-columns:1fr}
+ .top h2{font-size:21px}
+ .top-actions .btn{font-size:11px;padding:7px}
+ .big{font-size:22px}
+ .mobile-nav-btn small{font-size:8px}
+}
+
+
+/* First-launch welcome screen */
+#welcomeScreen{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#f6f2e9 0%,#e9e2d1 100%);}
+#welcomeScreen.show{display:flex}
+.welcome-panel{width:min(520px,100%);text-align:center;padding:clamp(28px,6vw,52px) 25px;border:1px solid #c9b98f;border-radius:28px;background:rgba(255,253,246,.94);box-shadow:0 22px 70px #34392d20;position:relative;overflow:hidden}
+.welcome-panel:before{content:"";position:absolute;inset:9px;border:1px solid #b69b6066;border-radius:21px;pointer-events:none}
+.welcome-mark{width:92px;height:92px;object-fit:cover;border-radius:24px;margin:0 auto 19px;box-shadow:0 7px 22px #34392d20}
+.welcome-name{font:500 clamp(28px,7vw,39px) Georgia,serif;color:#4b5842;margin:0 0 7px;letter-spacing:.3px}
+.welcome-motto{font-size:10px;letter-spacing:3px;color:#9b8350;margin:0 0 30px}
+.welcome-line{font:500 clamp(21px,5vw,27px)/1.35 Georgia,serif;color:#34392d;margin:0 auto 12px;max-width:390px}
+.welcome-sub{font-size:13px;line-height:1.8;color:#777968;margin:0 auto 24px;max-width:340px}
+.welcome-arabic{font-size:19px;color:#687451;margin:0 0 26px;direction:rtl}
+#welcomeStart{min-width:190px;padding:13px 24px;border:0;border-radius:13px;background:#4b5842;color:#fffdf4;font-size:14px;box-shadow:0 7px 18px #4b584233}
+#welcomeStart:active{transform:translateY(1px)}
+
+</style>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="bintu_buxoriy">
+
+</head>
+<body>
+
+<div id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+ <div class="welcome-panel">
+  <img class="welcome-mark" src="./icon-192.png" alt="bintu_buxoriy illyustratsiyasi">
+  <h1 class="welcome-name" id="welcomeTitle">bintu_buxoriy</h1>
+  <p class="welcome-motto">ILM · INTIZOM · BARAKA</p>
+  <p class="welcome-line">Ilm yo‘lidagi har bir kun — yangi sahifa.</p>
+  <p class="welcome-sub">Har bir kichik qadam, har bir sahifa va har bir daqiqa — barakali ilm sari tashlangan qadam.</p>
+  <p class="welcome-arabic">طَالِبَةُ العِلْمِ وَالأَدَبِ</p>
+  <button id="welcomeStart" type="button">Boshlash →</button>
+ </div>
+</div>
+
+<div class="app">
+<aside>
+ <div class="brand"><div class="moon">☾ ✦</div><div><h1>bintu_buxoriy</h1><small>ILM • INTIZOM • BARAKA</small></div></div>
+ <nav id="nav">
+  <button class="active" data-page="home"><span>⌂</span>Dashboard</button>
+  <button data-page="routine"><span>☼</span>Kunlik reja</button>
+  <button data-page="sessions"><span>◷</span>Study sessions</button>
+  <button data-page="subjects"><span>✧</span>Fanlar markazi</button>
+  <button data-page="university"><span>⌂</span>Madrasa jadvali</button>
+  <button data-page="goals"><span>☆</span>Maqsadlar & loyihalar</button>
+  <button data-page="stats"><span>▥</span>Ilm statistikasi</button>
+  <button data-page="history"><span>◷</span>Kunlik arxiv</button>
+  <button data-page="awards"><span>♕</span>Rekordlar & yutuqlar</button>
+  <button data-page="settings"><span>⚙</span>Sozlamalar</button>
+ </nav>
+ <div class="side-note">“Ilm — qalbning ziyosidir.”<br><br>☾ Har bir kichik qadam qadrlidir.</div>
+</aside>
+<div class="mobile-nav" id="mobileNav">
+ <button class="mobile-nav-btn active" data-page="home"><span>⌂</span><small>Bosh sahifa</small></button>
+ <button class="mobile-nav-btn" data-page="routine"><span>☼</span><small>Kun tartibi</small></button>
+ <button class="mobile-nav-btn" data-page="sessions"><span>◷</span><small>Sessions</small></button>
+ <button class="mobile-nav-btn" data-page="subjects"><span>✧</span><small>Fanlar</small></button>
+ <button class="mobile-nav-btn" id="mobileMore"><span>☷</span><small>Bo‘limlar</small></button>
+</div>
+<main>
+ <div class="top"><div><div class="eyebrow">طالبَةُ العِلْمِ وَالأَدَبِ</div><h2 id="pageTitle">Assalomu alaykum 🌙</h2><div class="date" id="todayDate"></div></div><div class="top-actions"><button class="btn" onclick="exportData()">↓ Zaxira</button><button class="btn primary" onclick="openQuick()">＋ Qo‘shish</button></div></div>
+
+<section class="page active" id="home">
+ <div class="grid g4" id="homeStats"></div>
+ <div class="grid g2" style="margin-top:15px">
+  <div class="card"><div class="row"><h3>Bugungi reja</h3><span class="pill" id="routinePct">0%</span></div><div class="progress"><i id="routineBar"></i></div><div id="homeRoutine"></div></div>
+  <div class="card"><div class="row"><h3>Study sessions</h3><span class="pill" id="sessionPct">0 / 0</span></div><div class="progress"><i id="sessionBar"></i></div><div id="homeSessions"></div></div>
+  <div class="card"><h3>Tezkor fokus taymeri</h3><div class="timer"><div class="field" style="max-width:320px;margin:0 auto 12px;text-align:left"><label>Qaysi fan ustida ishlaysiz?</label><select id="timerSubject" onchange="syncTimerSubject(this.value)"></select></div><div class="timer-mode" id="timerMode">FOCUS • 50 MIN</div><div class="timer-num" id="timerDisplay">50:00</div><div class="timer-actions"><button class="btn primary" id="timerStart" onclick="toggleTimer()">Boshlash</button><button class="btn" onclick="resetTimer()">Qayta</button><button class="btn" onclick="setTimerMode()">Break 10'</button></div><div class="muted" style="font-size:12px;margin-top:10px">Taymer tugaganda brauzer bildirishnomasi (ruxsat berilsa) ko‘rsatiladi.</div></div></div>
+ </div>
+ <div class="card" style="margin-top:15px"><div class="row"><h3>Haftalik maqsad</h3><span class="muted" id="weeklyFocus">0 / 20 soat</span></div><div class="progress"><i id="weeklyBar"></i></div><div class="muted" style="font-size:12px">Haftalik fokus maqsadini Sozlamalardan o‘zgartiring.</div></div>
+</section>
+
+<section class="page" id="routine">
+ <div class="card"><div class="row"><div><h3>Kunlik rejam</h3><div class="muted">Asosiy kun tartibi — vaqtlarini istalgan payt tahrirlang.</div></div><button class="btn primary" onclick="addRoutine()">＋ Band qo‘shish</button></div><div id="routineList"></div></div>
+ <div class="card" style="margin-top:15px"><div class="row"><div><h3>Namoz va Qur’on</h3><div class="muted">Bugungi ibodatlaringizni belgilab boring.</div></div><span class="pill" id="ibadahDate"></span></div><div class="field" style="margin:12px 0"><label style="display:flex;align-items:center;gap:10px"><input id="excusedDay" type="checkbox" onchange="setExcused(this.checked)" style="width:auto"> Uzrli kun (hayz holati)</label><small class="muted">Belgilansa, namoz va Qur’on bandlari bugungi hisobdan chiqariladi.</small></div><div id="ibadahChecks" class="grid g2"></div></div>
+</section>
+<section class="page" id="sessions">
+ <div class="grid g2">
+  <div class="card"><div class="row"><h3>Study sessions jadvali</h3><button class="btn primary" onclick="addSession()">＋ Sessiya</button></div><p class="muted">Sizning suratdagi vaqt bloklaringiz asos qilib olindi. Jadvalni o‘zingizga moslab tahrirlashingiz mumkin. Taymer standart 50/10.</p><div id="sessionList"></div></div>
+  <div class="card"><h3>Fokus taymeri</h3><div class="timer"><div class="field" style="max-width:320px;margin:0 auto 12px;text-align:left"><label>Qaysi fan ustida ishlaysiz?</label><select id="timerSubject2" onchange="syncTimerSubject(this.value)"></select></div><div class="timer-mode" id="timerMode2">FOCUS • 50 MIN</div><div class="timer-num" id="timerDisplay2">50:00</div><div class="timer-actions"><button class="btn primary" onclick="toggleTimer()">Boshlash / davom</button><button class="btn" onclick="resetTimer()">Qayta</button><button class="btn" onclick="setTimerMode()">Break 10'</button></div></div><div class="field"><label>Diqqat muhiti</label><select id="soundChoice"><option value="off">Ovoz o‘chiq</option><option value="rain">Yomg‘ir (web audio)</option><option value="nature">Sokin signal (web audio)</option></select></div><button class="btn" onclick="toggleSound()">Ovoz muhitini yoqish / o‘chirish</button></div>
+ </div>
+</section>
+<section class="page" id="subjects">
+ <div class="card"><div class="row"><div><h3>Fanlar markazi</h3><div class="muted">Har bir fan bo‘yicha vazifalar, vaqt va mavzular.</div></div><button class="btn primary" onclick="addSubject()">＋ Fan</button></div><div class="grid g3" id="subjectList" style="margin-top:12px"></div></div>
+</section>
+<section class="page" id="university">
+ <div class="card"><div class="row"><div><h3>Madrasa / univer jadvali</h3><div class="muted">Haftalik darslaringizni shu yerda boshqaring.</div></div><button class="btn primary" onclick="addUni()">＋ Dars</button></div><div id="uniList"></div></div>
+</section>
+<section class="page" id="goals">
+ <div class="card"><div class="row"><div><h3>Maqsadlar xaritasi</h3><div class="muted">Yillik, semestrlik va oylik maqsadlar hamda loyihalar.</div></div><button class="btn primary" onclick="addGoal()">＋ Maqsad</button></div><div class="grid g3" id="goalList" style="margin-top:12px"></div></div>
+ <div class="card" style="margin-top:15px"><h3>Muddatlar sanog‘i</h3><div class="row"><input id="countTitle" placeholder="Masalan: Imtihon"/><input type="date" id="countDate"/><button class="btn primary" onclick="saveCountdown()">Saqlash</button></div><div id="countList"></div></div>
+</section>
+<section class="page" id="stats">
+ <div class="grid g4" id="statsTop"></div><div class="grid g2" style="margin-top:15px"><div class="card"><h3>Oxirgi 7 kun — fokus</h3><div class="bar" id="weekChart"></div></div><div class="card"><h3>Fanlar kesimida fokus</h3><div id="subjectStats"></div></div></div><div class="card" style="margin-top:15px"><div class="row"><h3>Oylik hisobot</h3><button class="btn primary" onclick="printReport()">PDF sifatida saqlash</button></div><div id="monthReport"></div></div><div class="card" style="margin-top:15px"><h3>Haftalik avtomatik tahlil</h3><div id="weeklyReview"></div></div>
+</section>
+<section class="page" id="history">
+ <div class="card"><div class="row"><div><h3>Kunlik tarix arxivi</h3><div class="muted">Oldingi kunlaringiz natijalarini ko‘ring.</div></div><input type="date" id="historyDate" onchange="renderHistory()" style="max-width:170px"/></div><div id="historyContent"></div></div>
+</section>
+<section class="page" id="awards">
+ <div class="grid g3" id="awardStats"></div><div class="card" style="margin-top:15px"><h3>Rekordlar va yutuqlar</h3><div id="awardList"></div></div>
+</section>
+<section class="page" id="settings">
+ <div class="grid g2">
+  <div class="card"><h3>Ko‘rinish va ranglar</h3><div class="field"><label>Rang mavzusi</label><select id="themeSelect" onchange="setTheme(this.value)"><option value="olive">Zaytun & qaymoq</option><option value="sage">Sage & ivory</option><option value="forest">To‘q yashil & qaymoq</option><option value="rose">Chang pushti & qaymoq</option></select></div><div class="field"><label>Haftalik fokus maqsadi (soat)</label><input type="number" id="weeklyTarget" min="1" max="100" value="20"/></div><button class="btn primary" onclick="saveSettings()">Saqlash</button></div>
+  <div class="card"><h3>Ma'lumotlarni zaxiralash</h3><p class="muted">Barcha ma'lumotlarni JSON faylga yuklab oling. Yangi qurilmada shu faylni tiklashingiz mumkin.</p><button class="btn primary" onclick="exportData()">↓ Zaxira faylini yuklash</button><div class="field"><label>Zaxira faylini tiklash</label><input type="file" id="importFile" accept=".json,application/json"/></div><button class="btn" onclick="importData()">Tiklash</button></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Saqlash haqida</h3><p class="muted">Ma'lumotlar shu brauzer qurilmasida saqlanadi (localStorage). Brauzer ma'lumotlarini tozalasangiz yo‘qolishi mumkin — muntazam zaxira yuklab oling. HTML faylni internetga joylamasdan ham ishlatish mumkin. Ayrim brauzerlarda fayl rejimida saqlash cheklanishi mumkin.</p><button class="btn danger" onclick="clearAll()">Barcha ma'lumotlarni tozalash</button></div>
+</section>
+</main></div>
+<div class="modal" id="mobileMenuModal"><div class="modalbox"><div class="modalhead"><h3>Barcha bo‘limlar</h3><button class="close" onclick="closeMobileMenu()">×</button></div><div class="mobile-menu-grid" id="mobileMenuGrid"></div></div></div>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle">Qo‘shish</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const today=()=>new Date().toISOString().slice(0,10), uid=()=>Math.random().toString(36).slice(2,10);
+const seedRoutine=[
+["04:00","04:15","Uyg‘onish"],["04:15","04:30","Tahorat"],["04:30","07:00","Dars / mustaqil ta'lim"],["07:00","07:30","Tayyorgarlik — o‘qishga"],["08:30","12:45","Madrasa darslari"],["12:45","13:00","Ovqat + peshin"],["13:00","13:15","Dam olish"],["13:15","13:40","Komil Kiloniy"],["13:40","14:00","Tahfiz topshirish"],["14:00","14:30","Uyga yo‘l"],["14:30","15:00","Dam"],["15:00","17:00","Qur'on yodlash"],["17:00","21:30","Dars"],["21:30","22:00","Uyquga tayyorgarlik"],["22:00","04:00","Uyqu"]
+].map(x=>({id:uid(),start:x[0],end:x[1],name:x[2]}));
+const seedSessions=[
+["Tonggi","04:15","04:55","Study 1"],["Tonggi","04:55","05:05","Break"],["Tonggi","05:05","05:45","Study 2"],["Tonggi","05:45","05:55","Break"],["Tonggi","05:55","06:35","Study 3"],["Tonggi","06:35","06:45","Break"],["Tonggi","06:45","06:55","Bomdod"],["Tonggi","06:55","07:20","Tayyorgarlik"],
+["Kunduzgi","15:00","15:50","Study 1"],["Kunduzgi","15:50","16:00","Break"],["Kunduzgi","16:00","16:50","Study 2"],["Kunduzgi","16:50","17:00","Break"],
+["Kechki","17:00","17:50","Study 1"],["Kechki","17:50","18:00","Break"],["Kechki","18:00","18:50","Study 2"],["Kechki","18:50","19:00","Break"],["Kechki","19:00","19:50","Study 3"],["Kechki","19:50","20:00","Break"],["Kechki","20:00","20:50","Study 4"],["Kechki","20:50","21:00","Break"],["Kechki","21:00","21:30","Study 5"],["Kechki","21:30","22:00","Uyqu"]
+].map(x=>({id:uid(),block:x[0],start:x[1],end:x[2],name:x[3]}));
+const defaults={routine:seedRoutine,sessions:seedSessions,tasks:[],subjects:["Qur'on","Arab tili","Nahv","Sarf","Fiqh","Ingliz tili"].map(name=>({id:uid(),name})),lessons:[],uni:[],books:[],reviews:[],habits:["Tonggi mutolaa","Konspekt qilish","Vaqtida uxlash","Qur'on tilovati"].map(name=>({id:uid(),name,checks:{}})),cards:[],questions:[],goals:[],countdowns:[],logs:{},settings:{weekly:20,theme:"olive"},achievements:[]};
+let db;try{db=JSON.parse(localStorage.getItem("bintuPlanner")||"null")||structuredClone(defaults)}catch(e){db=JSON.parse(JSON.stringify(defaults))}
+function save(){localStorage.setItem("bintuPlanner",JSON.stringify(db));renderAll()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){let el=$("#toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2300)}
+const pages={home:"Dashboard",routine:"Kunlik reja",sessions:"Study sessions",subjects:"Fanlar markazi",university:"Madrasa jadvali",goals:"Maqsadlar & loyihalar",stats:"Ilm statistikasi",history:"Kunlik arxiv",awards:"Rekordlar & yutuqlar",settings:"Sozlamalar"};
+function showPage(id){$$(".page").forEach(p=>p.classList.toggle("active",p.id===id));$$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("#pageTitle").textContent=pages[id]||"bintu_buxoriy";window.scrollTo(0,0);renderAll()}
+$("#nav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b)showPage(b.dataset.page)});
+$("#mobileNav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b){showPage(b.dataset.page);$$(".mobile-nav-btn").forEach(x=>x.classList.toggle("active",x===b))}});
+function openMobileMenu(){let grid=$("#mobileMenuGrid");grid.innerHTML=Object.entries(pages).map(([id,name])=>`<button class="btn" onclick="showPage('${id}');closeMobileMenu();$$(\'.mobile-nav-btn\').forEach(x=>x.classList.toggle('active',x.dataset.page==='${id}'))">${esc(name)}</button>`).join("");$("#mobileMenuModal").classList.add("show")}
+function closeMobileMenu(){$("#mobileMenuModal").classList.remove("show")}
+$("#mobileMore").addEventListener("click",openMobileMenu);
+function openModal(title,body){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;$("#modal").classList.add("show")}
+function closeModal(){$("#modal").classList.remove("show")}
+function formField(label,name,value="",type="text",extra=""){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`}
+function formSelect(label,name,opts,val=""){return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(o=>`<option ${o[0]===val?"selected":""} value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select></div>`}
+function getForm(){return Object.fromEntries(new FormData($("#editForm")).entries())}
+function modalForm(title,fields,saveFn){openModal(title,`<form id="editForm">${fields}<div class="row" style="margin-top:15px"><button class="btn primary" type="submit">Saqlash</button><button class="btn" type="button" onclick="closeModal()">Bekor qilish</button></div></form>`);$("#editForm").onsubmit=e=>{e.preventDefault();saveFn(getForm());closeModal();save()}}
+function addRoutine(item){item=item||{};modalForm(item.id?"Bandni tahrirlash":"Kun tartibiga band qo‘shish",`<div class="formrow">${formField("Boshlanish","start",item.start||"07:00","time")}${formField("Tugash","end",item.end||"07:30","time")}</div>${formField("Mashg‘ulot","name",item.name||"")}`,v=>{if(item.id)Object.assign(db.routine.find(x=>x.id===item.id),v);else db.routine.push({id:uid(),...v})})}
+function addSession(item){item=item||{};modalForm(item.id?"Sessiyani tahrirlash":"Sessiya qo‘shish",`${formSelect("Vaqt bloki","block",["Tonggi","Kunduzgi","Kechki"].map(x=>[x,x]),item.block||"Tonggi")}<div class="formrow">${formField("Boshlanish","start",item.start||"07:00","time")}${formField("Tugash","end",item.end||"07:50","time")}</div>${formField("Nomi","name",item.name||"Study")}`,v=>{if(item.id)Object.assign(db.sessions.find(x=>x.id===item.id),v);else db.sessions.push({id:uid(),...v})})}
+function addTask(item){item=item||{};modalForm(item.id?"Vazifani tahrirlash":"Yangi vazifa",`${formField("Vazifa","name",item.name||"")}${formSelect("Fan","subject",db.subjects.map(x=>[x.name,x.name]),item.subject||"")}${formField("Muddat","due",item.due||today(),"date")}${formField("Izoh","note",item.note||"")}`,v=>{if(item.id)Object.assign(db.tasks.find(x=>x.id===item.id),v);else db.tasks.push({id:uid(),done:false,...v})})}
+function addSubject(item){item=item||{};modalForm("Fan qo‘shish",formField("Fan nomi","name",item.name||""),v=>{if(item.id)Object.assign(db.subjects.find(x=>x.id===item.id),v);else db.subjects.push({id:uid(),...v})})}
+function addLesson(item){item=item||{};modalForm("Qo‘shimcha dars",`${formField("Dars nomi","name",item.name||"")}${formField("Ustoz / platforma","teacher",item.teacher||"")}${formField("Maqsad","goal",item.goal||"")}`,v=>{if(item.id)Object.assign(db.lessons.find(x=>x.id===item.id),v);else db.lessons.push({id:uid(),...v,minutes:0,notes:""})})}
+function addUni(item){item=item||{};modalForm("Madrasa darsi",`${formSelect("Hafta kuni","day",["Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"].map(x=>[x,x]),item.day||"Dushanba")}<div class="formrow">${formField("Boshlanish","start",item.start||"08:30","time")}${formField("Tugash","end",item.end||"12:45","time")}</div>${formField("Fan / dars","name",item.name||"")}`,v=>{if(item.id)Object.assign(db.uni.find(x=>x.id===item.id),v);else db.uni.push({id:uid(),...v})})}
+function addBook(item){item=item||{};modalForm("Kitob",`${formField("Kitob nomi","name",item.name||"")}${formField("Muallif","author",item.author||"")}${formField("Jami sahifa","total",item.total||"","number",'min="1"')}${formField("O‘qilgan sahifa","read",item.read||0,"number",'min="0"')}`,v=>{v.total=+v.total;v.read=+v.read;if(item.id)Object.assign(db.books.find(x=>x.id===item.id),v);else db.books.push({id:uid(),...v})})}
+function addReview(item){item=item||{};modalForm("Takrorlashga mavzu qo‘shish",`${formField("Mavzu / qoida / so‘z","name",item.name||"")}${formField("Fan","subject",item.subject||"")}${formField("O‘rgangan sana","learned",item.learned||today(),"date")}`,v=>{if(item.id)Object.assign(db.reviews.find(x=>x.id===item.id),v);else db.reviews.push({id:uid(),...v,done:{}})})}
+function addHabit(item){item=item||{};modalForm("Odat qo‘shish",formField("Odat nomi","name",item.name||""),v=>{if(item.id)Object.assign(db.habits.find(x=>x.id===item.id),v);else db.habits.push({id:uid(),...v,checks:{}})})}
+function addCard(item){item=item||{};modalForm("Bilim kartochkasi",`${formField("Mavzu","name",item.name||"")}${`<div class="field"><label>O‘z so‘zingiz bilan izoh</label><textarea name="body">${esc(item.body||"")}</textarea></div>`}`,v=>{if(item.id)Object.assign(db.cards.find(x=>x.id===item.id),v);else db.cards.push({id:uid(),...v})})}
+function addQuestion(item){item=item||{};modalForm("Savol qo‘shish",`${formField("Savol","name",item.name||"")}${formField("Fan / ustoz","subject",item.subject||"")}`,v=>{if(item.id)Object.assign(db.questions.find(x=>x.id===item.id),v);else db.questions.push({id:uid(),...v,done:false})})}
+function addGoal(item){item=item||{};modalForm("Maqsad / loyiha",`${formField("Nomi","name",item.name||"")}${formSelect("Davr","period",["Yillik","Semestrlik","Oylik","Loyiha"].map(x=>[x,x]),item.period||"Oylik")}${formField("Maqsad miqdori (ixtiyoriy)","target",item.target||"","number")}${formField("Hozirgi natija","current",item.current||0,"number")}`,v=>{v.target=+v.target||0;v.current=+v.current||0;if(item.id)Object.assign(db.goals.find(x=>x.id===item.id),v);else db.goals.push({id:uid(),...v})})}
+function saveCountdown(){let name=$("#countTitle").value,date=$("#countDate").value;if(!name||!date)return toast("Nomi va sanani kiriting");db.countdowns.push({id:uid(),name,date});$("#countTitle").value="";$("#countDate").value="";save()}
+function del(arr,id){if(confirm("Ushbu yozuvni o‘chirasizmi?")){db[arr]=db[arr].filter(x=>x.id!==id);save()}}
+function editBtn(fn,id){return `<button class="btn" onclick="${fn}('${id}')">Tahrirlash</button>`}
+function delBtn(arr,id){return `<button class="btn danger" onclick="del('${arr}','${id}')">O‘chirish</button>`}
+const ibadahItems=[['fajr','Bomdod'],['dhuhr','Peshin'],['asr','Asr'],['maghrib','Shom'],['isha','Xufton'],['quran_hifz','Qur’on hifzi'],['quran_tilawat','Qur’on tilovati']];
+function setIbadah(key,value){let l=logToday();l.prayers=l.prayers||{};l.prayers[key]=value;save()}
+function setExcused(value){let l=logToday();l.excused=!!value;if(value){l.prayers={};}save()}
+function renderIbadah(){let l=logToday(),ex=!!l.excused;let box=$('#ibadahChecks');if(!box)return;$('#ibadahDate').textContent=today();$('#excusedDay').checked=ex;box.innerHTML=ibadahItems.map(([key,label])=>`<label class="item" style="display:flex;align-items:center;gap:10px;${ex?'opacity:.45':''}"><input type="checkbox" ${l.prayers?.[key]?'checked':''} ${ex?'disabled':''} onchange="setIbadah('${key}',this.checked)" style="width:auto"><b>${label}</b></label>`).join('')+(ex?'<div class="muted" style="grid-column:1/-1">Bugun namoz va Qur’on belgilari hisobga olinmaydi.</div>':'')}
+function renderRoutine(){let el=$("#routineList");if(!el)return;let checks=logToday().routine||{};el.innerHTML=db.routine.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(x=>`<div class="dayline"><time>${esc(x.start)} – ${esc(x.end)}</time><div><div class="row"><label style="display:flex;align-items:center;gap:8px;min-width:0"><input type="checkbox" style="width:auto;accent-color:var(--olive)" ${checks[x.id]?"checked":""} onchange="routineCheck('${x.id}',this.checked)"><b>${esc(x.name)}</b></label><span>${editBtn('editRoutine',x.id)} ${delBtn('routine',x.id)}</span></div></div></div>`).join("")||'<div class="empty">Hozircha band yo‘q.</div>'}
+function editRoutine(id){addRoutine(db.routine.find(x=>x.id===id))}
+function renderSessions(){let el=$("#sessionList");if(!el)return;let blocks=[...new Set(["Tonggi","Kunduzgi","Kechki",...db.sessions.map(x=>x.block||"Boshqa")])];el.innerHTML=blocks.map(block=>{let items=db.sessions.filter(x=>(x.block||"Boshqa")===block).slice().sort((a,b)=>a.start.localeCompare(b.start));return items.length?`<div style="margin:15px 0"><div class="eyebrow">${esc(block)} blok</div>${items.map(x=>{let done=loggedSession(x.id);return `<div class="dayline"><time>${esc(x.start)} – ${esc(x.end)}</time><div class="row"><label style="display:flex;align-items:center;gap:8px;min-width:0"><input type="checkbox" style="width:auto;accent-color:var(--olive)" ${done?"checked":""} onchange="sessionCheck('${x.id}',this.checked)"><b>${esc(x.name)}</b></label><span>${editBtn('editSession',x.id)} ${delBtn('sessions',x.id)}</span></div>${done?`<small class="muted">${esc(done.subject||"Fan belgilanmagan")} • ${done.minutes} daqiqa qayd etildi</small>`:""}</div>`}).join("")}</div>`:""}).join("")||'<div class="empty">Hozircha sessiya yo‘q.</div>'}
+function editSession(id){addSession(db.sessions.find(x=>x.id===id))}
+function renderTasks(){let el=$("#taskList");if(!el)return;let f=$("#taskFilter")?.value||"all",en=$("#energyFilter")?.value||"all";let list=db.tasks.filter(x=>(f==="all"||(f==="done"?x.done:!x.done))&&(en==="all"||x.energy===en));el.innerHTML=list.map(x=>`<div class="item"><input type="checkbox" ${x.done?"checked":""} onchange="toggleTask('${x.id}',this.checked)"><div class="item-main"><div class="item-title">${esc(x.name)}</div><small>${esc(x.subject||"Fan belgilanmagan")} • ${x.due||"Muddat yo‘q"}</small>${x.note?`<small>${esc(x.note)}</small>`:""}</div>${editBtn('editTask',x.id)}${delBtn('tasks',x.id)}</div>`).join("")||'<div class="empty">Bu ro‘yxatda vazifa yo‘q.</div>'}
+function toggleTask(id,v){let x=db.tasks.find(x=>x.id===id);x.done=v;save()}
+function editTask(id){addTask(db.tasks.find(x=>x.id===id))}
+function renderSubjects(){let el=$("#subjectList");if(!el)return;el.innerHTML=db.subjects.map(s=>{let mins=Object.values(db.logs).flatMap(x=>x.sessions||[]).filter(x=>x.subject===s.name).reduce((a,b)=>a+(b.minutes||50),0);return `<div class="card"><div class="row"><h3>${esc(s.name)}</h3><span class="pill">Fan</span></div><div class="big">${Math.round(mins/60*10)/10} soat</div><div class="muted">Qayd etilgan fokus</div><div class="row" style="margin-top:12px">${editBtn('editSubject',s.id)}${delBtn('subjects',s.id)}</div></div>`}).join("")}
+function editSubject(id){addSubject(db.subjects.find(x=>x.id===id))}
+function renderLessons(){let el=$("#lessonList");if(!el)return;el.innerHTML=db.lessons.map(x=>`<div class="card"><h3>${esc(x.name)}</h3><div class="muted">${esc(x.teacher||"Ustoz belgilanmagan")}</div><p>${esc(x.goal||"Maqsad kiritilmagan")}</p><div class="big">${Math.round((x.minutes||0)/60*10)/10} soat</div><div class="row"><button class="btn" onclick="lessonNote('${x.id}')">Reja / statistika</button>${editBtn('editLesson',x.id)}${delBtn('lessons',x.id)}</div></div>`).join("")||'<div class="empty">Qo‘shimcha darslar hali kiritilmagan.</div>'}
+function editLesson(id){addLesson(db.lessons.find(x=>x.id===id))}
+function lessonNote(id){let x=db.lessons.find(x=>x.id===id);openModal(x.name,`<p><b>Maqsad:</b> ${esc(x.goal||"—")}</p><p><b>Jami vaqt:</b> ${x.minutes||0} daqiqa</p><div class="field"><label>Reja va qaydlar</label><textarea id="lessonNotes">${esc(x.notes||"")}</textarea></div><div class="field"><label>Qo‘shiladigan fokus daqiqalari</label><input id="lessonMins" type="number" min="0" value="0"></div><button class="btn primary" onclick="saveLessonNote('${id}')">Saqlash</button>`)}
+function saveLessonNote(id){let x=db.lessons.find(x=>x.id===id);x.notes=$("#lessonNotes").value;x.minutes=(x.minutes||0)+(+$("#lessonMins").value||0);closeModal();save()}
+function renderUni(){let el=$("#uniList");if(!el)return;let days=["Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];el.innerHTML=days.map(d=>`<div style="margin:15px 0"><b>${d}</b>${db.uni.filter(x=>x.day===d).sort((a,b)=>a.start.localeCompare(b.start)).map(x=>`<div class="dayline"><time>${x.start}–${x.end}</time><div class="row"><b>${esc(x.name)}</b><span>${editBtn('editUni',x.id)} ${delBtn('uni',x.id)}</span></div></div>`).join("")||'<div class="empty">Dars kiritilmagan.</div>'}</div>`).join("")}
+function editUni(id){addUni(db.uni.find(x=>x.id===id))}
+function renderBooks(){let el=$("#bookList");if(!el)return;el.innerHTML=db.books.map(x=>{let pct=x.total?Math.min(100,Math.round(x.read/x.total*100)):0;return `<div class="card"><h3>${esc(x.name)}</h3><div class="muted">${esc(x.author||"")}</div><div class="big">${pct}%</div><div class="progress"><i style="width:${pct}%"></i></div><div class="row"><span class="muted">${x.read} / ${x.total} sahifa</span><button class="btn" onclick="updateBook('${x.id}')">Sahifa kiritish</button></div><div style="margin-top:9px">${editBtn('editBook',x.id)} ${delBtn('books',x.id)}</div></div>`}).join("")||'<div class="empty">Hozircha kitob yo‘q.</div>'}
+function editBook(id){addBook(db.books.find(x=>x.id===id))}
+function updateBook(id){let b=db.books.find(x=>x.id===id),v=prompt("Hozir nechanchi sahifagacha o‘qidingiz?",b.read);if(v!==null&&Number.isFinite(+v)){b.read=Math.max(0,Math.min(b.total,+v));save()}}
+function renderReviews(){let el=$("#reviewList");if(!el)return;el.innerHTML=db.reviews.map(x=>{let due=[1,3,7].map(n=>({n,date:addDays(x.learned,n)}));return `<div class="item"><div class="item-main"><b>${esc(x.name)}</b><small>${esc(x.subject||"")} • O‘rganilgan: ${x.learned}</small><div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:7px">${due.map(d=>`<label class="pill"><input type="checkbox" style="width:auto" ${x.done?.[d.n]?"checked":""} onchange="reviewDone('${x.id}',${d.n},this.checked)"> ${d.n}-kun (${d.date})</label>`).join("")}</div></div>${delBtn('reviews',x.id)}</div>`}).join("")||'<div class="empty">Takrorlash uchun mavzu qo‘shing.</div>'}
+function addDays(d,n){let x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+function reviewDone(id,n,v){let x=db.reviews.find(x=>x.id===id);x.done=x.done||{};x.done[n]=v;save()}
+function renderHabits(){let el=$("#habitList");if(!el)return;el.innerHTML=db.habits.map(h=>`<div class="item"><input type="checkbox" ${h.checks?.[today()]?"checked":""} onchange="habitCheck('${h.id}',this.checked)"><div class="item-main"><b>${esc(h.name)}</b><small>Bugungi belgilash</small></div>${editBtn('editHabit',h.id)}${delBtn('habits',h.id)}</div>`).join("")}
+function habitCheck(id,v){let h=db.habits.find(x=>x.id===id);h.checks=h.checks||{};h.checks[today()]=v;save()}
+function editHabit(id){addHabit(db.habits.find(x=>x.id===id))}
+function renderCards(){let el=$("#flashList");if(!el)return;el.innerHTML=db.cards.map(x=>`<div class="item"><div class="item-main"><b>${esc(x.name)}</b><small>${esc(x.body)}</small></div>${editBtn('editCard',x.id)}${delBtn('cards',x.id)}</div>`).join("")||'<div class="empty">Bilim kartochkalari hali yo‘q.</div>'}
+function editCard(id){addCard(db.cards.find(x=>x.id===id))}
+function renderQuestions(){let el=$("#questionList");if(!el)return;el.innerHTML=db.questions.map(x=>`<div class="item"><input type="checkbox" ${x.done?"checked":""} onchange="questionDone('${x.id}',this.checked)"><div class="item-main"><b>${esc(x.name)}</b><small>${esc(x.subject||"")}</small></div>${delBtn('questions',x.id)}</div>`).join("")||'<div class="empty">Savol qo‘shilmagan.</div>'}
+function questionDone(id,v){db.questions.find(x=>x.id===id).done=v;save()}
+function renderGoals(){let el=$("#goalList");if(!el)return;el.innerHTML=db.goals.map(x=>{let pct=x.target?Math.min(100,Math.round(x.current/x.target*100)):0;return `<div class="card"><div class="row"><span class="pill">${x.period}</span>${delBtn('goals',x.id)}</div><h3 style="margin-top:10px">${esc(x.name)}</h3>${x.target?`<div class="big">${pct}%</div><div class="progress"><i style="width:${pct}%"></i></div><div class="muted">${x.current} / ${x.target}</div>`:""}<button class="btn" onclick="goalProgress('${x.id}')">Natijani yangilash</button></div>`}).join("")||'<div class="empty">Maqsadlaringizni xaritaga qo‘shing.</div>';let c=$("#countList");if(c)c.innerHTML=db.countdowns.map(x=>`<div class="item"><div class="item-main"><b>${esc(x.name)}</b><small>${x.date} • ${Math.ceil((new Date(x.date+"T00:00:00")-new Date(today()+"T00:00:00"))/86400000)} kun</small></div>${delBtn('countdowns',x.id)}</div>`).join("")}
+function goalProgress(id){let x=db.goals.find(x=>x.id===id),v=prompt("Hozirgi natijangiz:",x.current);if(v!==null){x.current=+v||0;save()}}
+function logToday(){db.logs[today()]=db.logs[today()]||{sessions:[],routine:{},tasks:{},focus:0};return db.logs[today()]}
+function doneRoutine(){let r=logToday().routine||{};return db.routine.filter(x=>!!r[x.id]).length}
+function sessionMinutes(s){let [sh,sm]=s.start.split(":").map(Number),[eh,em]=s.end.split(":").map(Number);let n=(eh*60+em)-(sh*60+sm);return n>=10&&n<=180?n:50}
+function loggedSession(id){return (logToday().sessions||[]).find(x=>x.id===id)}
+function syncTimerSubject(value){["#timerSubject","#timerSubject2"].forEach(sel=>{let el=$(sel);if(el&&el.value!==value)el.value=value})}
+function renderTimerSubjects(){let options='<option value="">Fanni tanlang</option>'+db.subjects.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("");["#timerSubject","#timerSubject2"].forEach(sel=>{let el=$(sel);if(!el)return;let old=el.value||db.settings.timerSubject||"";el.innerHTML=options;el.value=db.subjects.some(s=>s.name===old)?old:"";})}
+function renderHome(){let log=logToday(),studySessions=db.sessions.filter(x=>x.name.toLowerCase().includes("study")),doneS=studySessions.filter(x=>loggedSession(x.id)).length,totalS=studySessions.length;$("#homeStats").innerHTML=[["Fokus vaqti",`${Math.floor((log.focus||0)/60)} soat ${(log.focus||0)%60} daq`],["Sessiyalar",`${doneS} ta`],["Namozlar",`${["fajr","dhuhr","asr","maghrib","isha"].filter(k=>log.prayers?.[k]).length} / 5`],["Kitoblar",`${db.books.length} ta`]].map(x=>`<div class="card"><div class="stat-label">${x[0]}</div><div class="big">${x[1]}</div></div>`).join("");let rdone=doneRoutine(),rp=db.routine.length?Math.round(rdone/db.routine.length*100):0;$("#routinePct").textContent=rp+"%";$("#routineBar").style.width=rp+"%";$("#homeRoutine").innerHTML=db.routine.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(x=>`<div class="item"><input type="checkbox" ${log.routine[x.id]?"checked":""} onchange="routineCheck('${x.id}',this.checked)"><div class="item-main"><b>${esc(x.name)}</b><small>${x.start}–${x.end}</small></div></div>`).join("")+`<button class="btn" onclick="showPage('routine')">To‘liq kun tartibi →</button>`;let sp=totalS?Math.round(doneS/totalS*100):0;$("#sessionPct").textContent=doneS+" / "+totalS;$("#sessionBar").style.width=sp+"%";$("#homeSessions").innerHTML=studySessions.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(x=>{let done=loggedSession(x.id);return `<div class="item"><div class="item-main"><b>${esc(x.name)}</b><small>${esc(x.block)} • ${x.start}–${x.end}${done?" • "+esc(done.subject||"Fan belgilanmagan"):""}</small></div><button class="btn" onclick="sessionCheck('${x.id}',${!done})">${done?"✓":"○"}</button></div>`}).join("");let week=weeklyMinutes(),target=(db.settings.weekly||20)*60;$("#weeklyFocus").textContent=`${(week/60).toFixed(1)} / ${db.settings.weekly||20} soat`;$("#weeklyBar").style.width=Math.min(100,week/target*100)+"%"}
+function routineCheck(id,v){logToday().routine[id]=v;save()}
+function completeSession(id,subject){let s=db.sessions.find(x=>x.id===id);if(!s)return;if(loggedSession(id))return toast("Bu sessiya bugun allaqachon belgilangan");let mins=sessionMinutes(s);if(!subject){modalForm("Sessiyani qayd etish",`${formSelect("Qaysi fan?","subject",db.subjects.map(x=>[x.name,x.name]),db.settings.timerSubject||"")}`,v=>recordSession(s,mins,v.subject||""));return}recordSession(s,mins,subject)}
+function recordSession(s,mins,subject){let l=logToday();if(loggedSession(s.id))return toast("Bu sessiya bugun allaqachon belgilangan");l.sessions.push({id:s.id,subject:subject||"",minutes:mins,type:"scheduled"});l.focus=(l.focus||0)+mins;db.settings.timerSubject=subject||db.settings.timerSubject||"";save();toast("Sessiya qayd etildi")}
+function sessionCheck(id,checked){if(checked){completeSession(id);return}let l=logToday(),i=l.sessions.findIndex(x=>x.id===id);if(i<0)return;let old=l.sessions[i];l.focus=Math.max(0,(l.focus||0)-(old.minutes||0));l.sessions.splice(i,1);save();toast("Sessiya belgisi bekor qilindi")}
+function weeklyMinutes(){let sum=0;for(let i=0;i<7;i++){let d=new Date();d.setDate(d.getDate()-i);sum+=(db.logs[d.toISOString().slice(0,10)]?.focus||0)}return sum}
+function renderStats(){let days=Object.keys(db.logs).sort(),sum=days.reduce((a,d)=>a+(db.logs[d].focus||0),0),month=days.filter(d=>d.slice(0,7)===today().slice(0,7)),mmin=month.reduce((a,d)=>a+(db.logs[d].focus||0),0);$("#statsTop").innerHTML=[["Jami fokus",`${(sum/60).toFixed(1)} soat`],["Shu oy",`${(mmin/60).toFixed(1)} soat`],["Faol kunlar",days.length],["Kitoblar",db.books.length]].map(x=>`<div class="card"><div class="stat-label">${x[0]}</div><div class="big">${x[1]}</div></div>`).join("");let vals=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toISOString().slice(0,10);vals.push({day:key.slice(5),min:db.logs[key]?.focus||0})}let max=Math.max(60,...vals.map(x=>x.min));$("#weekChart").innerHTML=vals.map(x=>`<div class="barcol"><i style="height:${Math.max(3,x.min/max*115)}px"></i>${x.day}<b>${Math.round(x.min/60*10)/10}h</b></div>`).join("");let subs={};days.forEach(d=>(db.logs[d].sessions||[]).forEach(s=>{let n=s.subject||"Fan belgilanmagan";subs[n]=(subs[n]||0)+(s.minutes||50)}));$("#subjectStats").innerHTML=Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([n,m])=>`<div class="item"><div class="item-main"><b>${esc(n)}</b><small>${(m/60).toFixed(1)} soat</small></div></div>`).join("")||'<div class="empty">Fan bo‘yicha fokus sessiyalariga fan nomini biriktiring.</div>';$("#monthReport").innerHTML=`<p><b>${today().slice(0,7)}</b> oyida: ${(mmin/60).toFixed(1)} soat fokus, ${month.length} faol kun, ${db.books.filter(x=>x.read>=x.total&&x.total>0).length} tugatilgan kitob.</p>`;let avg=month.length?mmin/month.length:0;$("#weeklyReview").innerHTML=`Oxirgi 7 kunda <b>${(weeklyMinutes()/60).toFixed(1)} soat</b> fokus qayd etildi. Kunlik o‘rtacha: <b>${(weeklyMinutes()/60/7).toFixed(1)} soat</b>. ${weeklyMinutes()>=((db.settings.weekly||20)*60)?"Haftalik fokus maqsadingizga yetdingiz! 🌟":"Maqsadga yetish uchun qolgan vaqtni rejalashtiring."} Bu tahlil saqlangan qaydlar asosida avtomatik hisoblanadi.`}
+function renderHistory(){let el=$("#historyContent");if(!el)return;let d=$("#historyDate").value||today(),l=db.logs[d];if(!l){el.innerHTML='<div class="empty">Bu sana uchun hali qayd yo‘q.</div>';return}el.innerHTML=`<div class="grid g3"><div class="card"><div class="stat-label">Fokus</div><div class="big">${l.focus||0} daq</div></div><div class="card"><div class="stat-label">Sessiyalar</div><div class="big">${l.sessions?.length||0}</div></div><div class="card"><div class="stat-label">Reja bandlari</div><div class="big">${Object.values(l.routine||{}).filter(Boolean).length}</div></div></div><h3 style="margin-top:20px">Bajarilgan sessiyalar</h3>${(l.sessions||[]).map(x=>`<div class="item"><b>${esc(x.subject||"Study session")}</b><span class="muted">${x.minutes} daqiqa</span></div>`).join("")||'<div class="empty">Sessiya qayd etilmagan.</div>'}`}
+function renderAwards(){let max=Math.max(0,...Object.values(db.logs).map(x=>x.focus||0)),total=Object.values(db.logs).reduce((a,x)=>a+(x.focus||0),0),active=Object.keys(db.logs).length;$("#awardStats").innerHTML=[["Eng fokusli kun",`${max} daqiqa`],["Jami fokus",`${(total/60).toFixed(1)} soat`],["Faol kunlar",active]].map(x=>`<div class="card"><div class="stat-label">${x[0]}</div><div class="big">${x[1]}</div></div>`).join("");let awards=[["Birinchi qadam",active>=1,"Birinchi kuningizni qayd eting"],["10 soat fokus",total>=600,"Jami 10 soat fokus to‘plang"],["50 soat fokus",total>=3000,"Jami 50 soat fokus to‘plang"],["100 ta sessiya",Object.values(db.logs).reduce((a,x)=>a+(x.sessions?.length||0),0)>=100,"100 ta sessiyani yakunlang"],["Birinchi kitob",db.books.some(x=>x.total>0&&x.read>=x.total),"Birinchi kitobni tugating"],["5 ta kitob",db.books.filter(x=>x.total>0&&x.read>=x.total).length>=5,"5 ta kitobni tugating"]];$("#awardList").innerHTML=awards.map(a=>`<div class="item"><div class="item-main"><b>${a[1]?"✦":"☆"} ${a[0]}</b><small>${a[1]?"Yutuq qo‘lga kiritildi":a[2]}</small></div><span class="pill">${a[1]?"Ochilgan":"Davom eting"}</span></div>`).join("")}
+function renderAll(){renderTimerSubjects();let d=$("#todayDate");if(d)d.textContent=new Date().toLocaleDateString("uz-UZ",{weekday:"long",year:"numeric",month:"long",day:"numeric"});renderHome();renderRoutine();renderIbadah();renderSessions();renderSubjects();renderUni();renderBooks();renderReviews();renderHabits();renderCards();renderQuestions();renderGoals();renderStats();renderHistory();renderAwards();if($("#weeklyTarget"))$("#weeklyTarget").value=db.settings.weekly||20;if($("#themeSelect"))$("#themeSelect").value=db.settings.theme||"olive";updateTimerDisplays()}
+function saveSettings(){db.settings.weekly=Math.max(1,+$("#weeklyTarget").value||20);save();toast("Sozlamalar saqlandi")}
+function setTheme(v){db.settings.theme=v;let root=document.documentElement;if(v==="sage"){root.style.setProperty("--olive","#718477");root.style.setProperty("--olive2","#9aaa98")}else if(v==="forest"){root.style.setProperty("--olive","#425b48");root.style.setProperty("--olive2","#718c72")}else if(v==="rose"){root.style.setProperty("--olive","#987b76");root.style.setProperty("--olive2","#b99b92")}else{root.style.setProperty("--olive","#687451");root.style.setProperty("--olive2","#87936d")}localStorage.setItem("bintuPlanner",JSON.stringify(db))}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bintu_buxoriy_zaxira_"+today()+".json";a.click();URL.revokeObjectURL(a.href);toast("Zaxira fayli tayyor")}
+function importData(){let f=$("#importFile").files[0];if(!f)return toast("Avval JSON faylni tanlang");let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.routine||!x.logs)throw Error();db=x;save();toast("Ma'lumotlar tiklandi")}catch(e){toast("Fayl noto‘g‘ri yoki mos emas")}};r.readAsText(f)}
+function clearAll(){if(confirm("Barcha ma'lumotlar butunlay o‘chiriladi. Avval zaxira yuklab oldingizmi?")&&confirm("Rostdan ham tozalansinmi?")){db=JSON.parse(JSON.stringify(defaults));save();toast("Ma'lumotlar tozalandi")}}
+function printReport(){let w=window.open("","_blank");if(!w)return toast("PDF uchun pop-up oynaga ruxsat bering");let month=today().slice(0,7),days=Object.keys(db.logs).filter(d=>d.startsWith(month)),mins=days.reduce((a,d)=>a+(db.logs[d].focus||0),0);w.document.write(`<html><head><title>bintu_buxoriy — ${month}</title><style>body{font:14px Arial;padding:35px;color:#333}h1{color:#687451}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}</style></head><body><h1>bintu_buxoriy — Oylik ilm hisoboti</h1><p>${month}</p><h2>${(mins/60).toFixed(1)} soat fokus</h2><p>Faol kunlar: ${days.length} • Kitoblar: ${db.books.length}</p><h3>Kunlik natijalar</h3><table><tr><th>Sana</th><th>Fokus (daq)</th><th>Sessiyalar</th></tr>${days.map(d=>`<tr><td>${d}</td><td>${db.logs[d].focus||0}</td><td>${db.logs[d].sessions?.length||0}</td></tr>`).join("")}</table><p>“Ilm — qalbning ziyosidir.”</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function openQuick(){openModal("Tezkor qo‘shish",`<div class="grid g2">${[["Kun tartibi bandi","addRoutine()"],["Sessiya","addSession()"],["Kitob","addBook()"],["Maqsad","addGoal()"]].map(x=>`<button class="btn" onclick="${x[1]};closeModal()">${x[0]}</button>`).join("")}</div>`)}
+let timerSeconds=3000,timerRunning=false,timerInterval=null,timerBreak=false,audioCtx=null,osc=null;
+function updateTimerDisplays(){let t=`${String(Math.floor(timerSeconds/60)).padStart(2,"0")}:${String(timerSeconds%60).padStart(2,"0")}`;["#timerDisplay","#timerDisplay2"].forEach(s=>{let e=$(s);if(e)e.textContent=t});["#timerMode","#timerMode2"].forEach(s=>{let e=$(s);if(e)e.textContent=timerBreak?"BREAK • 10 MIN":"FOCUS • 50 MIN"})}
+function toggleTimer(){if(timerRunning){clearInterval(timerInterval);timerRunning=false;$("#timerStart").textContent="Davom ettirish";return}if(!timerBreak){let subject=$("#timerSubject")?.value||$("#timerSubject2")?.value||"";if(!subject)return toast("Avval fokus qiladigan fanni tanlang");db.settings.timerSubject=subject}timerRunning=true;$("#timerStart").textContent="To‘xtatish";timerInterval=setInterval(()=>{timerSeconds--;updateTimerDisplays();if(timerSeconds<=0){clearInterval(timerInterval);timerRunning=false;if(!timerBreak){let l=logToday(),subject=db.settings.timerSubject||"";l.focus=(l.focus||0)+50;l.sessions.push({id:uid(),subject,minutes:50,type:"timer",date:today()});save()}if("Notification"in window&&Notification.permission==="granted")new Notification("bintu_buxoriy",{body:timerBreak?"Tanaffus tugadi.":"50 daqiqa fokus yakunlandi. Barakalla!"});timerBreak=!timerBreak;timerSeconds=timerBreak?600:3000;updateTimerDisplays();toast(timerBreak?"Fokus yakunlandi — tanaffus vaqti!":"Tanaffus tugadi — darsga qayting!")}},1000);if("Notification"in window&&Notification.permission==="default")Notification.requestPermission()}
+function resetTimer(){clearInterval(timerInterval);timerRunning=false;timerBreak=false;timerSeconds=3000;$("#timerStart").textContent="Boshlash";updateTimerDisplays()}
+function setTimerMode(){clearInterval(timerInterval);timerRunning=false;timerBreak=!timerBreak;timerSeconds=timerBreak?600:3000;$("#timerStart").textContent="Boshlash";updateTimerDisplays()}
+function toggleSound(){let mode=$("#soundChoice").value;if(mode==="off"){stopSound();return toast("Ovoz o‘chirildi")}try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();if(osc){stopSound();return}osc=audioCtx.createOscillator();let gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=mode==="rain"?110:220;gain.gain.value=.012;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();toast("Sokin fon tovushi yoqildi")}catch(e){toast("Bu brauzer audio tovushni qo‘llamaydi")}}
+function stopSound(){try{osc?.stop()}catch(e){}osc=null}
+$("#historyDate").value=today();setTheme(db.settings.theme||"olive");renderAll();
+
+// PWA service worker + first-launch welcome
+(function(){
+ const welcome=document.getElementById('welcomeScreen');
+ const start=document.getElementById('welcomeStart');
+ try{if(!localStorage.getItem('bintuPlannerWelcomeSeen')) welcome.classList.add('show');}
+ catch(e){welcome.classList.add('show');}
+ start.addEventListener('click',function(){
+  welcome.classList.remove('show');
+  try{localStorage.setItem('bintuPlannerWelcomeSeen','1');}catch(e){}
+ });
+ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(err){console.warn('Service worker registration failed:',err);});});
+ }
+})();
+</script>
+</body></html>
